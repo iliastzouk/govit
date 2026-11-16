@@ -63,7 +63,8 @@ WEAK = {
 STRONG_RE = {k: re.compile(v) for k, v in STRONG.items()}
 WEAK_RE = {k: re.compile(v) for k, v in WEAK.items()}
 
-NOTICE_RE = re.compile(r"^\s*[AΑ]ριθμός\s+(\d{1,5})\.?\s*$")
+# The space is sometimes missing ("Αριθμός1855"), which merged two notices into one.
+NOTICE_RE = re.compile(r"^\s*[AΑ]ριθμός\s*(\d{1,5})\.?\s*$")
 # Decided on the notice heading + opening lines, so promotions/appointments that merely
 # mention "κενή θέση" further down are not counted.
 VACANCY_RE = re.compile(
